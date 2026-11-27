@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>개발협력주간 설문·테스트 | 제6회 영리더스포럼</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      color: #1a1a1a;
+      min-height: 100vh;
+      min-height: 100dvh;
+      /* 위: 배경 속 로고 아래부터 / 아래: 캐릭터가 보이도록 여백 */
+      padding: calc(env(safe-area-inset-top) + 14vh) 16px calc(env(safe-area-inset-bottom) + 32vh);
+      padding-top: calc(env(safe-area-inset-top) + 14dvh);
+      padding-bottom: calc(env(safe-area-inset-bottom) + 32dvh);
+      background-color: #ffe9e3;
+    }
+
+    /* 배경 이미지: 화면에 고정, 폰 비율(1080x2340)을 유지 */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: min(100vw, calc(100dvh * 1080 / 2340));
+      transform: translateX(-50%);
+      z-index: -1;
+      background: #ffe9e3 url("bg.jpg") center / cover no-repeat;
+    }
+
+
+    .wrap {
+      max-width: min(480px, calc(100dvh * 1080 / 2340 - 32px));
+      margin: 0 auto;
+    }
+
+    /* 제목 */
+    .eyebrow {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #555;
+      margin-top: 0;
+    }
+
+    /* 제목: 어떤 폰에서도 한 줄로 */
+    h1 {
+      font-size: clamp(18px, 6.6vw, 28px);
+      font-weight: 800;
+      text-align: center;
+      margin: 4px 0 24px;
+      line-height: 1.35;
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+
+    .guide {
+      text-align: center;
+      font-size: 14px;
+      color: #444;
+      margin-bottom: 24px;
+    }
+
+    /* 카드 (전체가 링크 버튼) */
+    .card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 96px;
+      background: #ffffff;
+      border: 2px solid #1a1a1a;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      text-decoration: none;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      box-shadow: 0 3px 0 #1a1a1a, 0 10px 24px -14px rgba(120,40,30,.35);
+    }
+
+    .card:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 #1a1a1a, 0 6px 16px -14px rgba(120,40,30,.35);
+    }
+
+    .card .text {
+      flex: 1;
+      min-width: 0;
+      word-break: keep-all;
+    }
+
+    /* [학생] [대학생] 같은 구분 태그 */
+    .card .text .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1a1a1a;
+      border: 1.5px solid #1a1a1a;
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-bottom: 8px;
+    }
+
+    .card .text h2 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .card .text p {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* 오른쪽 화살표 버튼 */
+    .card .arrow {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 작은 화면 */
+    @media (max-width: 360px) {
+      .card { padding: 16px; min-height: 96px; }
+      .card .text h2 { font-size: 17px; }
+      .card .text p { font-size: 13px; }
+      .card .arrow { width: 42px; height: 42px; font-size: 19px; }
+    }
+
+    /* 태블릿·PC */
+    @media (min-width: 600px) {
+      .card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">제6회 영리더스포럼, 제주</p>
+    <h1>개발협력주간 설문·테스트</h1>
+
+    <!-- ▼ href="" 안에 각 설문 링크를 넣어주세요 -->
+    <a class="card" href="https://claude.ai/artifact/Ldar3egQq9QBxvFwpCamHj" target="_blank" rel="noopener">
+      <div class="text">
+        <span class="tag">학생</span>
+        <h2>국제협력 진로 유형테스트</h2>
+        <p>나에게 어울리는 진로 유형은?</p>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="card" href="https://claude.ai/artifact/Gz57SqPQYn1jczgsSSp87p" target="_blank" rel="noopener">
+      <div class="text">
+        <span class="tag">대학생</span>
+        <h2>제주청년 해외봉사단 테스트</h2>
+        <p>나에게 맞는 해외봉사단 유형은?</p>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="card" href="https://청년일반-설문-링크를-넣어주세요" target="_blank" rel="noopener">
+      <div class="text">
+        <span class="tag">청년·일반</span>
+        <h2>청년·일반 설문조사</h2>
+        <p>대학생 외 청년 및 일반 참가자 대상</p>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </main>
+</body>
+</html>
